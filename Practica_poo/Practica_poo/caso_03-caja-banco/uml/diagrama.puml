@@ -1,0 +1,43 @@
+@startuml Diagrama_Caja_Banco
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Persona {
+
+    - contador_turnos : int
+    - _nombre : str
+    - _turno : int
+    --
+    + Persona(nombre : str)
+    + nombre() : str
+    + turno() : int
+    + __str__() : str
+}
+
+class Cola {
+    - _elementos : list
+    --
+    + push(elemento : Object) : None
+    + pop() : Object
+    + top() : Object
+    + isEmpty() : bool
+    + size() : int
+    + __str__() : str
+}
+
+class CajaBanco {
+    - _cola : Cola
+    --
+    + CajaBanco()
+    + agregar_persona(persona : Persona) : None
+    + atender() : Persona
+    + esta_vacia() : bool
+    + personas_esperando() : int
+    + persona_abandona(nombre : str) : bool
+}
+
+CajaBanco --> Cola : usa
+CajaBanco --> Persona : atiende
+
+@enduml
